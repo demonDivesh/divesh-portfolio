@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: #090b0f;
+  --color-bg-2: #11151c;
+  --color-card: #141922;
+  --color-fg: #f5f7fa;
+  --color-fg-2: #a1aab8;
+  --color-fg-3: #8a94a6;
+  --color-accent: #899bff;
+  --color-accent-2: #6ee7d8;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --nav-h: 4.25rem;
+}
+
+html {
+  scroll-padding-top: calc(var(--nav-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden; /* fallback for browsers without clip */
+  overflow-x: clip;
+}
+
+::selection {
+  background: rgb(137 155 255 / 0.35);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-2);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, #899bff 10%, #b39dff 55%, #8fb3ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Faint engineering-paper grid behind the hero. */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 60% 35%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 60% 35%, #000 20%, transparent 75%);
+}
+
+/* Animated connections: dashes travel along each path. */
+@keyframes flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@keyframes flow-x {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 24px 0;
+  }
+}
+@keyframes flow-y {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 24px;
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.flow-path {
+  stroke-dasharray: 4 8;
+  animation: flow 1.6s linear infinite;
+}
+
+.link-h,
+.link-v {
+  position: relative;
+  background-repeat: repeat;
+}
+.link-h {
+  height: 2px;
+  background-image: linear-gradient(to right, var(--color-accent) 50%, transparent 50%);
+  background-size: 12px 2px;
+  animation: flow-x 0.9s linear infinite;
+  opacity: 0.7;
+}
+.link-v {
+  width: 2px;
+  background-image: linear-gradient(to bottom, var(--color-accent) 50%, transparent 50%);
+  background-size: 2px 12px;
+  animation: flow-y 0.9s linear infinite;
+  opacity: 0.7;
+}
+
+.float-chip {
+  animation: drift 6s ease-in-out infinite;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  background: var(--color-accent-2);
+  vertical-align: -0.12em;
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-path,
+  .link-h,
+  .link-v,
+  .float-chip,
+  .caret {
+    animation: none;
+  }
+}
+
+@media print {
+  nav,
+  .bg-grid {
+    display: none;
+  }
+}
